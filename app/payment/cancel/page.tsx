@@ -1,10 +1,8 @@
 import Link from "next/link";
 import { XCircle } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { requireRole } from "@/lib/session";
 
-export default async function PaymentCancelPage() {
-  await requireRole(["vendor"]);
+export default function PaymentCancelPage() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-orange-50 px-4 text-center">
       <XCircle className="h-14 w-14 text-primary" />

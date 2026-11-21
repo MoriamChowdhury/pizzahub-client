@@ -4,17 +4,16 @@ import { auth } from "@/lib/auth";
 
 export type Role = "customer" | "vendor" | "admin";
 
-// Connection closed hole ekbar retry
 async function getSessionSafe() {
   const h = await headers();
   try {
     return await auth.api.getSession({ headers: h });
   } catch {
+    // ekbar retry
     return await auth.api.getSession({ headers: h });
   }
 }
 
-// roles faka dile: shudhu login check. Role na mille /dashboard e pathay
 export async function requireRole(roles: Role[] = []) {
   const session = await getSessionSafe();
   if (!session) redirect("/sign-in");
@@ -26,7 +25,6 @@ export async function requireRole(roles: Role[] = []) {
   return session;
 }
 
-// Login lagbe emon public-looking page er jonno (jemon /menu/[id])
 export async function requireLogin(redirectTo: string) {
   const session = await getSessionSafe();
   if (!session) redirect(`/sign-in?redirect=${encodeURIComponent(redirectTo)}`);

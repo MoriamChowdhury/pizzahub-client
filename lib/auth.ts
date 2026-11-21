@@ -16,11 +16,11 @@ export const auth = betterAuth({
   // client pass kora hoy ni: transaction off
   database: mongodbAdapter(db),
 
-  // Session cookie te cache thake, proti reload e DB call lage na
+  // 1 ghonta porjonto session cookie theke porbe, DB te jabe na
   session: {
     cookieCache: {
       enabled: true,
-      maxAge: 5 * 60,
+      maxAge: 60 * 60,
     },
   },
 
@@ -50,7 +50,6 @@ export const auth = betterAuth({
     user: {
       create: {
         before: async (user) => {
-          // Admin kokhono public signup e toiri hobe na
           const role = (user as any).role === "vendor" ? "vendor" : "customer";
           return {
             data: { ...user, role, isBlocked: false, subscriptionPlan: "free" },
@@ -82,6 +81,6 @@ export const auth = betterAuth({
         }),
       },
     }),
-    nextCookies(), // shobar sheshe thakte hobe
+    nextCookies(), // shobar sheshe
   ],
 });
