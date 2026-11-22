@@ -60,7 +60,7 @@ export default function VendorOrdersPage() {
     <div className="space-y-6">
       <h1 className="text-2xl font-bold">Customer Orders</h1>
 
-      <div className="overflow-x-auto rounded-xl border bg-white">
+      <div className="overflow-x-auto rounded-xl border bg-card">
         <Table>
           <TableHeader>
             <TableRow>
