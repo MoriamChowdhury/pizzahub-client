@@ -6,6 +6,7 @@ import { toast } from "sonner";
 import { Menu, LogOut, LayoutDashboard, UserCog } from "lucide-react";
 import { useSession, signOut } from "@/lib/auth-client";
 import Logo from "@/components/shared/Logo";
+import ThemeToggle from "@/components/shared/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -76,6 +77,8 @@ export default function Navbar() {
         </nav>
 
         <div className="flex items-center gap-2">
+          <ThemeToggle />
+
           {isPending ? (
             <Skeleton className="h-9 w-24 rounded-md" />
           ) : user ? (

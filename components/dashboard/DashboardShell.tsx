@@ -10,6 +10,7 @@ import {
 } from "lucide-react";
 import { signOut } from "@/lib/auth-client";
 import Logo from "@/components/shared/Logo";
+import ThemeToggle from "@/components/shared/ThemeToggle";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
@@ -64,7 +65,7 @@ function SidebarContent({ role, onNavigate }: { role: string; onNavigate?: () =>
             className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium transition-colors ${
               isActive(item.href)
                 ? "bg-primary text-primary-foreground"
-                : "text-foreground/80 hover:bg-orange-50 hover:text-primary"
+                : "text-foreground/80 hover:bg-muted hover:text-primary"
             }`}
           >
             <item.icon className="h-4 w-4" />
@@ -75,7 +76,7 @@ function SidebarContent({ role, onNavigate }: { role: string; onNavigate?: () =>
       <div className="border-t p-3">
         <Link
           href="/"
-          className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-foreground/80 hover:bg-orange-50 hover:text-primary"
+          className="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-foreground/80 hover:bg-muted hover:text-primary"
         >
           <Home className="h-4 w-4" /> Back to Home
         </Link>
@@ -102,13 +103,13 @@ export default function DashboardShell({
   }
 
   return (
-    <div className="min-h-screen bg-orange-50/40">
-      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r bg-white lg:block">
+    <div className="min-h-screen bg-muted/40">
+      <aside className="fixed inset-y-0 left-0 z-40 hidden w-64 border-r bg-card lg:block">
         <SidebarContent role={user.role} />
       </aside>
 
       <div className="lg:pl-64">
-        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-white/90 px-4 backdrop-blur">
+        <header className="sticky top-0 z-30 flex h-16 items-center justify-between border-b bg-card/90 px-4 backdrop-blur">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="outline" size="icon" className="lg:hidden" aria-label="Open menu">
@@ -126,6 +127,7 @@ export default function DashboardShell({
           </p>
 
           <div className="flex items-center gap-3">
+            <ThemeToggle />
             <Badge variant="secondary" className="capitalize">{user.role}</Badge>
             <Avatar className="h-9 w-9">
               <AvatarImage src={user.image || undefined} alt={user.name} />
