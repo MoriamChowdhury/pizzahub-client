@@ -16,7 +16,7 @@ export const auth = betterAuth({
   // client pass kora hoy ni: transaction off
   database: mongodbAdapter(db),
 
-  // 1 ghonta porjonto session cookie theke porbe, DB te jabe na
+  
   session: {
   cookieCache: {
     enabled: true,

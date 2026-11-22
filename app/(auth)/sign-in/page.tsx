@@ -1,5 +1,5 @@
 "use client";
-
+import BubbleLoader from "@/components/shared/BubbleLoader";
 import { Suspense, useState } from "react";
 import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
@@ -72,9 +72,9 @@ function SignInForm() {
               <Label htmlFor="password">Password</Label>
               <Input id="password" name="password" type="password" required />
             </div>
-            <Button type="submit" className="w-full" disabled={loading}>
-              {loading ? "Signing in..." : "Sign In"}
-            </Button>
+           <Button type="submit" className="h-10 w-full" disabled={loading}>
+  {loading ? <BubbleLoader size={8} className="h-auto" /> : "Sign In"}
+</Button>
           </form>
 
           <div className="my-4 flex items-center gap-3">

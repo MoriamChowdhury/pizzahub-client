@@ -1,5 +1,5 @@
 "use client";
-
+import BubbleLoader from "@/components/shared/BubbleLoader";
 import { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -149,9 +149,9 @@ export default function SignUpPage() {
                 onChange={(e) => setImageFile(e.target.files?.[0] ?? null)}
               />
             </div>
-            <Button type="submit" className="w-full bg-red-600 hover:bg-red-700" disabled={loading}>
-              {loading ? "Creating account..." : "Sign Up"}
-            </Button>
+            <Button type="submit" className="h-10 w-full" disabled={loading}>
+  {loading ? <BubbleLoader size={8} className="h-auto" /> : "Sign Up"}
+</Button>
           </form>
 
           <div className="my-4 flex items-center gap-3">
