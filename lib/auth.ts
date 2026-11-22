@@ -18,11 +18,11 @@ export const auth = betterAuth({
 
   // 1 ghonta porjonto session cookie theke porbe, DB te jabe na
   session: {
-    cookieCache: {
-      enabled: true,
-      maxAge: 60 * 60,
-    },
+  cookieCache: {
+    enabled: true,
+    maxAge: 60 * 60 * 24, // 1 din
   },
+},
 
   emailAndPassword: {
     enabled: true,
