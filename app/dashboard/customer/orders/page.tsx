@@ -1,5 +1,5 @@
 "use client";
-
+import OrderTimeline from "@/components/dashboard/OrderTimeline";
 import { useCallback, useEffect, useState } from "react";
 import { toast } from "sonner";
 import { apiFetch } from "@/lib/api";
@@ -132,22 +132,27 @@ export default function MyOrdersPage() {
       />
 
       <Dialog open={!!view} onOpenChange={(o) => !o && setView(null)}>
-        <DialogContent>
-          <DialogHeader><DialogTitle>Order Details</DialogTitle></DialogHeader>
-          {view && (
-            <div className="space-y-2 text-sm">
-              <Row label="Item" value={view.item.itemName} />
-              <Row label="Price" value={`৳${view.item.price}`} />
-              <Row label="Vendor" value={view.vendor.businessName || view.vendor.name} />
-              <Row label="Delivery date" value={fmt(view.deliveryDate)} />
-              <Row label="Address" value={view.deliveryAddress} />
-              <Row label="Message" value={view.message || "-"} />
-              <Row label="Requested on" value={fmt(view.createdAt)} />
-              <div className="flex justify-between"><span className="text-muted-foreground">Status</span><StatusBadge status={view.status} /></div>
-            </div>
-          )}
-        </DialogContent>
-      </Dialog>
+  <DialogContent>
+    <DialogHeader><DialogTitle>Order Details</DialogTitle></DialogHeader>
+    {view && (
+      <div className="space-y-2 text-sm">
+        <Row label="Item" value={view.item.itemName} />
+        <Row label="Price" value={`৳${view.item.price}`} />
+        <Row label="Vendor" value={view.vendor.businessName || view.vendor.name} />
+        <Row label="Delivery date" value={fmt(view.deliveryDate)} />
+        <Row label="Address" value={view.deliveryAddress} />
+        <Row label="Message" value={view.message || "-"} />
+        <Row label="Requested on" value={fmt(view.createdAt)} />
+        <div className="flex justify-between"><span className="text-muted-foreground">Status</span><StatusBadge status={view.status} /></div>
+
+        <div className="pt-3">
+          <p className="mb-3 font-semibold">Order Timeline</p>
+          <OrderTimeline status={view.status} />
+        </div>
+      </div>
+    )}
+  </DialogContent>
+</Dialog>
     </div>
   );
 }
