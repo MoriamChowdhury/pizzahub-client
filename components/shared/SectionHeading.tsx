@@ -7,7 +7,7 @@ export default function SectionHeading({
 }) {
   return (
     <div className="mx-auto mb-10 max-w-2xl text-center">
-      <h2 className="text-3xl font-extrabold tracking-tight text-neutral-900 sm:text-4xl">
+      <h2 className="text-3xl font-extrabold tracking-tight text-foreground sm:text-4xl">
         {title}
       </h2>
       <div className="mx-auto mt-3 h-1 w-16 rounded-full bg-primary" />

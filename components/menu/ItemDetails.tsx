@@ -128,7 +128,7 @@ export default function ItemDetails({ id }: { id: string }) {
           <MapPin className="h-4 w-4 text-primary" /> {item.location}
         </p>
 
-        <div className="rounded-xl border bg-white p-4">
+        <div className="rounded-xl border bg-card p-4">
           <p className="mb-1 text-xs uppercase tracking-wide text-muted-foreground">Restaurant</p>
           <p className="flex items-center gap-2 font-semibold">
             <Store className="h-4 w-4 text-primary" />

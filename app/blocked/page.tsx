@@ -8,7 +8,7 @@ import { Button } from "@/components/ui/button";
 export default function BlockedPage() {
   const router = useRouter();
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-orange-50 px-4 text-center">
+    <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-muted px-4 text-center">
       <Ban className="h-14 w-14 text-primary" />
       <h1 className="text-2xl font-bold">Your account has been blocked</h1>
       <p className="max-w-md text-muted-foreground">

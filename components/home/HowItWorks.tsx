@@ -12,7 +12,7 @@ const steps = [
 
 export default function HowItWorks() {
   return (
-    <section className="bg-orange-50 py-16">
+    <section className="bg-muted py-16">
       <div className="mx-auto max-w-7xl px-4">
         <SectionHeading title="How PizzaHub Works" subtitle="Four simple steps to your next meal" />
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
@@ -23,7 +23,7 @@ export default function HowItWorks() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.45, delay: i * 0.1 }}
-              className="relative rounded-xl bg-white p-6 shadow-sm"
+              className="relative rounded-xl bg-card p-6 shadow-sm"
             >
               <span className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-lg font-bold text-primary-foreground">
                 {i + 1}

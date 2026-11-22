@@ -26,7 +26,7 @@ export default function WhyChoose() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: i * 0.1 }}
-            className="rounded-xl border bg-white p-6 text-center shadow-sm"
+            className="rounded-xl border bg-card p-6 text-center shadow-sm"
           >
             <span className="mx-auto flex h-14 w-14 items-center justify-center rounded-full bg-primary text-primary-foreground">
               <f.icon className="h-7 w-7" />

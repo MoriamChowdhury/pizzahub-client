@@ -10,7 +10,7 @@ const icons = [Pizza, Leaf, Drumstick, Sparkles, Sandwich, CupSoda];
 
 export default function Categories() {
   return (
-    <section className="bg-orange-50 py-16">
+    <section className="bg-muted py-16">
       <div className="mx-auto max-w-7xl px-4">
         <SectionHeading
           title="Explore Pizza Categories"
@@ -30,7 +30,7 @@ export default function Categories() {
               >
                 <Link
                   href={`/menu?category=${encodeURIComponent(cat)}`}
-                  className="flex h-full flex-col items-center gap-3 rounded-xl border bg-white p-5 text-center shadow-sm transition-shadow hover:shadow-md"
+                  className="flex h-full flex-col items-center gap-3 rounded-xl border bg-card p-5 text-center shadow-sm transition-shadow hover:shadow-md"
                 >
                   <span className="flex h-14 w-14 items-center justify-center rounded-full bg-primary/10 text-primary">
                     <Icon className="h-7 w-7" />

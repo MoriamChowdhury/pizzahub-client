@@ -56,7 +56,7 @@ function SignInForm() {
   }
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-orange-50 px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-muted px-4 py-10">
       <Card className="w-full max-w-md">
         <CardHeader className="text-center">
           <CardTitle className="text-2xl text-primary">Welcome back 🍕</CardTitle>
