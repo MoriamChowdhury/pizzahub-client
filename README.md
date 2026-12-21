@@ -71,7 +71,7 @@ Consistent pizza theme, reusable components, skeleton loaders, empty/error state
 
 | Role | Email | Password |
 |---|---|---|
-| Admin | `admin@gmail.com` | `Admin123` |
+
 | Vendor 1 | `alexa@gmail.com` | `Alexa123` |
 | Vendor 2 | `john@gmail.com` | `John123` |
 | Customer | `nova@gmail.com` | `Nova123` |
