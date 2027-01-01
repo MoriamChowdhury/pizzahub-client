@@ -3,11 +3,15 @@ import { Pizza } from "lucide-react";
 
 export default function Logo({ light = false }: { light?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2">
-      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-primary text-primary-foreground">
+    <Link href="/" className="group inline-flex items-center gap-2.5">
+      <span className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-br from-rose-500 via-red-600 to-red-900 text-white shadow-[0_8px_18px_-6px_rgba(220,38,38,0.65)] ring-2 ring-white/70 transition-transform duration-200 group-hover:scale-105">
         <Pizza className="h-5 w-5" />
       </span>
-      <span className={`text-xl font-extrabold tracking-tight ${light ? "text-white" : "text-primary"}`}>
+      <span
+        className={`font-serif text-[1.42rem] font-bold tracking-[-0.02em] ${
+          light ? "text-white" : "text-red-600"
+        }`}
+      >
         PizzaHub
       </span>
     </Link>

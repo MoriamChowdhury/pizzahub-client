@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useEffect, useState } from "react";
@@ -24,7 +25,7 @@ export default function FeaturedItems() {
   }, []);
 
   return (
-    <section className="mx-auto max-w-7xl px-4 py-16">
+    <section className="relative mx-auto max-w-7xl px-4 py-16 sm:py-20">
       <SectionHeading
         title="Featured Menu Items"
         subtitle="Hand-picked favorites from our top restaurants"
@@ -33,15 +34,18 @@ export default function FeaturedItems() {
       {loading ? (
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {Array.from({ length: 6 }).map((_, i) => (
-            <Skeleton key={i} className="h-[420px] rounded-xl" />
+            <Skeleton
+              key={i}
+              className="h-[420px] rounded-xl border border-[#DED4C4] bg-[#E8DDCA]/50"
+            />
           ))}
         </div>
       ) : error ? (
-        <p className="text-center text-muted-foreground">
+        <p className="text-center text-[#777267]">
           Could not load menu items. Please try again later.
         </p>
       ) : items.length === 0 ? (
-        <p className="text-center text-muted-foreground">
+        <p className="text-center text-[#777267]">
           No menu items available yet. Please check back soon!
         </p>
       ) : (
